@@ -13,29 +13,29 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;600&amp;family=Plus+Jakarta+Sans:wght@400;800&amp;display=swap">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; }
-    body { min-height: 100svh; display: grid; place-items: center; padding: 3rem 1.25rem; background: radial-gradient(50rem 30rem at 50% 0%, #22325a, transparent 70%), #142039; color: #f3f1ec; font-family: "Plus Jakarta Sans", system-ui, sans-serif; }
+    body { min-height: 100svh; display: grid; place-items: center; padding: 3rem 1.25rem; background: radial-gradient(50rem 30rem at 50% 0%, #1a5e9b, transparent 70%), linear-gradient(180deg, #0a3864, #072a4c); color: #f3f5f8; font-family: "Plus Jakarta Sans", system-ui, sans-serif; }
     main { width: min(100%, 58rem); text-align: center; }
     .mark { width: 4.5rem; height: auto; margin-inline: auto; border-radius: 1rem; }
     h1 { margin-top: 1.25rem; font-size: clamp(1.8rem, 5vw, 2.7rem); font-weight: 800; letter-spacing: -.02em; line-height: 1.1; }
-    .sub { margin-top: .6rem; color: #edcf98; font-size: .72rem; font-weight: 800; letter-spacing: .26em; text-transform: uppercase; }
-    .lead { max-width: 44ch; margin: 1.25rem auto 0; color: #c9d0de; line-height: 1.6; }
+    .sub { margin-top: .6rem; color: #b9d4ee; font-size: .72rem; font-weight: 800; letter-spacing: .26em; text-transform: uppercase; }
+    .lead { max-width: 44ch; margin: 1.25rem auto 0; color: #c8d6e6; line-height: 1.6; }
     ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-top: 2.5rem; padding: 0; list-style: none; }
     a.card { display: flex; flex-direction: column; gap: .6rem; height: 100%; padding: 1.75rem; color: inherit; text-align: left; text-decoration: none; transition: transform 250ms cubic-bezier(.23, 1, .32, 1); }
-    a:focus-visible { outline: 3px solid #edcf98; outline-offset: 3px; }
+    a:focus-visible { outline: 3px solid #b9d4ee; outline-offset: 3px; }
     a.card:active { transform: scale(.98); }
-    a.card.v1 { border-radius: 1.25rem; background: #f1f3f7; color: #142039; }
-    a.card.v2 { background: #7a2a3a; color: #f4e4e6; }
+    a.card.v1 { border-radius: 1.25rem; background: linear-gradient(160deg, #f7f5f5, #e4dfde); color: #0a3864; }
+    a.card.v2 { background: linear-gradient(150deg, #135a98, #0b3f6f); color: #dce8f4; }
     .swatches { display: flex; gap: .4rem; }
     .swatches span { width: 1.4rem; aspect-ratio: 1; border-radius: 50%; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .15); }
     .tag { font-size: .7rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; opacity: .75; }
     .v1 strong { font-size: 1.5rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.2; }
-    .v1 strong em { color: #85602a; font-style: normal; }
+    .v1 strong em { color: #2d6aa6; font-style: normal; }
     .v2 strong { font: 300 1.65rem/1.15 "Jost", system-ui, sans-serif; color: #fff; }
-    .v2 strong em { color: #ecd19c; font-style: normal; font-weight: 600; }
+    .v2 strong em { color: #b9d4ee; font-style: normal; font-weight: 600; }
     .desc { font-size: .92rem; line-height: 1.55; opacity: .85; }
     .go { margin-top: auto; padding-top: .6rem; font-size: .74rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
-    .v2 .go { color: #ecd19c; }
-    .old { display: inline-block; margin-top: 2rem; color: #c9d0de; font-size: .85rem; }
+    .v2 .go { color: #b9d4ee; }
+    .old { display: inline-block; margin-top: 2rem; color: #c8d6e6; font-size: .85rem; }
     @media (hover: hover) and (pointer: fine) { a.card:hover { transform: translateY(-4px); } }
     @media (max-width: 40rem) { ul { grid-template-columns: 1fr; } }
     @media (prefers-reduced-motion: reduce) { a.card { transition: none; } a.card:hover, a.card:active { transform: none; } }
@@ -50,19 +50,19 @@
     <ul>
       <li>
         <a class="card v1" href="versao-1/index.html">
-          <span class="swatches" aria-hidden="true"><span style="background:#f1f3f7"></span><span style="background:#142039"></span><span style="background:#d8b577"></span></span>
+          <span class="swatches" aria-hidden="true"><span style="background:#e9e4e3"></span><span style="background:#0f4c83"></span><span style="background:#b9d4ee"></span></span>
           <span class="tag">Versão 1</span>
           <strong>Corporativa e <em>moderna</em></strong>
-          <span class="desc">Marinho e dourado do monograma. Foto em recorte orgânico, cartões de área sobre o hero, faixa diagonal com as etapas e contato sobre o mapa.</span>
+          <span class="desc">Cinza e azul da identidade do escritório. Foto em recorte orgânico, cartões de área sobre o hero, faixa diagonal com as etapas e contato sobre o mapa.</span>
           <span class="go">Ver versão 1 →</span>
         </a>
       </li>
       <li>
         <a class="card v2" href="versao-2/index.html">
-          <span class="swatches" aria-hidden="true"><span style="background:#faf6f1"></span><span style="background:#7a2a3a"></span><span style="background:#ecd19c"></span></span>
+          <span class="swatches" aria-hidden="true"><span style="background:#e3dddc"></span><span style="background:#0a3864"></span><span style="background:#8db0d4"></span></span>
           <span class="tag">Versão 2</span>
           <strong>Acolhedora e <em>elegante</em></strong>
-          <span class="desc">Vinho, creme e dourado. Retratos que se dissolvem no fundo, blocos coloridos das áreas, painéis cheios e mapa ao lado do contato.</span>
+          <span class="desc">Azul sobre cinza em degradê. Retratos que se dissolvem no fundo, blocos coloridos das áreas, painéis cheios e mapa ao lado do contato.</span>
           <span class="go">Ver versão 2 →</span>
         </a>
       </li>
