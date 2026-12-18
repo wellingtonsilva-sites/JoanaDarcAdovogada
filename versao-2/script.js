@@ -3,7 +3,9 @@
 /* Joana Darc Magalhães Advogados — script compartilhado pelas versões 1 e 2.
    Ganchos: .site-header, .menu, .menu-toggle [data-menu-label], .hero,
    #contato, .mobile-cta, [data-reveal], [data-reveal-group], [data-year],
-   [data-map-address], [data-route], [data-map-frame], details.faq-item. */
+   [data-map-address], [data-route], [data-map-frame], details.faq-item.
+   Páginas de artigos: .page-hero no lugar do .hero, [data-progress], [data-post],
+   [data-filters], [data-search], [data-article-list], [data-count], [data-empty], [data-clear]. */
 
 const root = document.documentElement;
 const header = document.querySelector('.site-header');
@@ -100,8 +102,8 @@ if ('IntersectionObserver' in window) {
 /* CTA fixo no celular: aparece depois do hero, some no contato ------------ */
 
 const mobileCta = document.querySelector('.mobile-cta');
-const hero = document.querySelector('.hero');
-const contact = document.querySelector('#contato');
+const hero = document.querySelector('.hero, .page-hero');
+const contact = document.querySelector('#contato') || document.querySelector('.site-footer');
 
 if (mobileCta && hero && contact && 'IntersectionObserver' in window) {
   let heroVisible = true;
@@ -114,6 +116,72 @@ if (mobileCta && hero && contact && 'IntersectionObserver' in window) {
   mobileCta.toggleAttribute('inert', true);
   new IntersectionObserver(([entry]) => { heroVisible = entry.isIntersecting; updateCta(); }).observe(hero);
   new IntersectionObserver(([entry]) => { contactVisible = entry.isIntersecting; updateCta(); }).observe(contact);
+}
+
+/* Artigos: barra de progresso da leitura ---------------------------------- */
+
+const progress = document.querySelector('[data-progress]');
+const post = document.querySelector('[data-post]');
+if (progress && post) {
+  let pending = false;
+  const updateProgress = () => {
+    const rect = post.getBoundingClientRect();
+    const total = rect.height - window.innerHeight * 0.6;
+    const done = Math.min(1, Math.max(0, (window.innerHeight * 0.4 - rect.top) / Math.max(total, 1)));
+    progress.style.transform = `scaleX(${done})`;
+    pending = false;
+  };
+  window.addEventListener('scroll', () => {
+    if (!pending) { pending = true; requestAnimationFrame(updateProgress); }
+  }, { passive: true });
+  updateProgress();
+}
+
+/* Artigos: busca pelo título e filtro por área ----------------------------- */
+
+const filters = document.querySelector('[data-filters]');
+const articleList = document.querySelector('[data-article-list]');
+if (filters && articleList) {
+  const cards = [...articleList.querySelectorAll('.article-card')];
+  const search = filters.querySelector('[data-search]');
+  const chips = [...filters.querySelectorAll('.chip')];
+  const count = document.querySelector('[data-count]');
+  const empty = document.querySelector('[data-empty]');
+  // Sem acento e em minúsculas: "previdencia" encontra "Previdenciário".
+  const plain = (text) => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+  const titles = cards.map((card) => plain(card.querySelector('h2, h3').textContent));
+  let area = '';
+
+  const apply = () => {
+    const words = plain(search.value).split(/\s+/).filter(Boolean);
+    let shown = 0;
+    cards.forEach((card, index) => {
+      const match = (!area || card.dataset.area === area) && words.every((word) => titles[index].includes(word));
+      card.hidden = !match;
+      if (match) shown += 1;
+    });
+    const filtered = Boolean(area || words.length);
+    // Com filtro ativo, a grade perde o destaque do primeiro artigo (versão 2).
+    articleList.classList.toggle('article-grid-plain', filtered);
+    articleList.hidden = shown === 0;
+    empty.hidden = shown !== 0;
+    count.textContent = filtered ? `${shown} ${shown === 1 ? 'artigo encontrado' : 'artigos encontrados'}` : '';
+  };
+
+  chips.forEach((chip) => chip.addEventListener('click', () => {
+    area = chip.dataset.area;
+    chips.forEach((other) => other.setAttribute('aria-pressed', String(other === chip)));
+    apply();
+  }));
+  search.addEventListener('input', apply);
+  document.querySelector('[data-clear]').addEventListener('click', () => {
+    search.value = '';
+    area = '';
+    chips.forEach((chip) => chip.setAttribute('aria-pressed', String(chip.dataset.area === '')));
+    apply();
+    search.focus();
+  });
+  filters.hidden = false;
 }
 
 /* Dúvidas: abrir uma fecha as outras -------------------------------------- */
